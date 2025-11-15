@@ -1,0 +1,114 @@
+:root{
+  --bg:#ffffff;
+  --muted:#8b8f97;
+  --primary:#0b5cff; /* azul elegante */
+  --surface:#f5f6f8;
+  --card-shadow: 0 8px 22px rgba(22,28,37,0.06);
+  --radius:12px;
+  --radius-sm:8px;
+  --glass: rgba(255,255,255,0.6);
+  --accent:#0b5cff;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--surface);
+  color:#111827;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Top bar */
+.topbar{
+  height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 28px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.3));
+  border-bottom:1px solid rgba(16,24,40,0.04);
+  position:sticky; top:0; z-index:10;
+}
+.brand{
+  font-weight:700;
+  font-size:18px;
+  color:#0f1724;
+}
+.nav-links a{
+  color:var(--muted);
+  margin-left:18px;
+  text-decoration:none;
+  padding:6px 10px;
+  border-radius:8px;
+  font-weight:600;
+}
+.nav-links a.active{ color:var(--primary); background: rgba(11,92,255,0.06) }
+
+/* Page layout */
+.page{ width:92%; max-width:1100px; margin:26px auto; padding-bottom:80px; }
+.grid{ display:grid; gap:18px }
+.grid-2{ grid-template-columns: 1fr 1fr; }
+.grid-3{ grid-template-columns: 1fr 1fr 1fr; }
+
+.card{
+  background:var(--bg);
+  border-radius:var(--radius);
+  padding:22px;
+  box-shadow:var(--card-shadow);
+}
+
+/* small helpers */
+.muted{ color:var(--muted) }
+.small{ font-size:13px }
+.mini{ margin-top:14px }
+
+/* summary */
+.summary-row{ display:flex; justify-content:space-between; align-items:center }
+.summary-row h2{ margin:6px 0 0; font-size:22px }
+
+/* progress */
+.progress{ background:#eef2ff; height:12px; border-radius:999px; overflow:hidden; margin-top:8px }
+.progress-fill{ height:100%; background:var(--primary); width:0%; transition:width .6s cubic-bezier(.2,.8,.2,1) }
+
+/* list recent */
+.list-compact{ list-style:none; padding:0; margin:8px 0 0 }
+.list-compact li{ padding:8px 10px; border-radius:8px; background: #fbfbfd; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center }
+
+/* table */
+.table{ width:100%; border-collapse:collapse; margin-top:12px; font-size:14px }
+.table thead th{ text-align:left; color:var(--muted); padding:12px 8px; font-weight:600 }
+.table tbody td{ padding:12px 8px; border-top:1px solid rgba(16,24,40,0.04) }
+
+/* form */
+.form label{ display:block; margin-top:12px; margin-bottom:6px; color:var(--muted); font-weight:600; font-size:13px }
+input[type="text"], input[type="number"], input[type="date"], select{
+  width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(16,24,40,0.06); background:transparent; font-size:15px;
+}
+
+/* buttons */
+.btn{ display:inline-block; padding:10px 14px; border-radius:10px; text-decoration:none; cursor:pointer; border:0; font-weight:700; font-size:14px }
+.btn.primary{ background:var(--primary); color:white; box-shadow: 0 6px 18px rgba(11,92,255,0.12) }
+.btn.ghost{ background:transparent; color:var(--primary); border:1px solid rgba(11,92,255,0.08) }
+.btn.outline{ background:transparent; color:var(--muted); border:1px solid rgba(0,0,0,0.06) }
+
+/* actions area */
+.table-actions{ display:flex; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap }
+.form-actions{ display:flex; gap:10px; margin-top:18px; align-items:center }
+
+/* helpers center page */
+.page-center{ display:flex; align-items:center; justify-content:center; min-height:100vh; background:var(--surface) }
+.card-center{ width:420px; padding:28px; text-align:center }
+.logo{ display:flex; gap:14px; align-items:center; justify-content:flex-start }
+.logo-mark{ width:56px; height:56px; border-radius:12px; background:linear-gradient(135deg,var(--primary),#4a7bff); color:white; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; box-shadow: 0 8px 22px rgba(11,92,255,0.14) }
+.logo h1{ margin:0; font-size:20px }
+.logo .muted{ font-size:13px }
+
+/* responsive */
+@media (max-width:900px){
+  .grid-2{ grid-template-columns: 1fr }
+  .grid-3{ grid-template-columns: 1fr }
+  .page{ width:94% }
+}

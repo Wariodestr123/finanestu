@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FinanEstu · Historial</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="brand">FinanEstu</div>
+    <div class="nav-links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="registro.html">Registrar</a>
+      <a href="historial.html" class="active">Historial</a>
+      <a href="educacion.html">Educación</a>
+    </div>
+  </nav>
+
+  <div class="page">
+    <div class="card">
+      <h3>Historial de gastos</h3>
+      <div class="table-actions">
+        <label>Filtrar categoría:
+          <select id="filterCategoria">
+            <option value="">Todas</option>
+            <option>Alimentación</option>
+            <option>Movilidad</option>
+            <option>Estudios</option>
+            <option>Ocio</option>
+            <option>Otros</option>
+          </select>
+        </label>
+        <label>Desde: <input id="filterDesde" type="date"></label>
+        <label>Hasta: <input id="filterHasta" type="date"></label>
+        <button id="btnFiltrar" class="btn ghost">Aplicar</button>
+        <button id="btnReset" class="btn outline">Reset</button>
+      </div>
+
+      <table id="tablaGastos" class="table">
+        <thead>
+          <tr><th>Monto</th><th>Categoría</th><th>Fecha</th><th>Descripción</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FinanEstu · Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="brand">FinanEstu</div>
+    <div class="nav-links">
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="registro.html">Registrar</a>
+      <a href="historial.html">Historial</a>
+      <a href="educacion.html">Educación</a>
+    </div>
+  </nav>
+
+  <div class="page">
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Resumen mensual</h3>
+        <div class="summary-row">
+          <div>
+            <p class="muted">Total gastado</p>
+            <h2 id="totalGasto">S/ 0.00</h2>
+          </div>
+          <div>
+            <p class="muted">Ahorro estimado</p>
+            <h2 id="ahorroEstimado">S/ 0.00</h2>
+          </div>
+        </div>
+
+        <div class="mini">
+          <p class="muted">Meta de ahorro</p>
+          <div class="progress">
+            <div id="progressBar" class="progress-fill" style="width:0%"></div>
+          </div>
+          <div class="muted small" id="metaText">Sin meta configurada</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Gastos por categoría</h3>
+        <canvas id="graficoCategorias"></canvas>
+      </div>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card">
+        <h4>Gasto reciente</h4>
+        <ul id="listaReciente" class="list-compact"></ul>
+      </div>
+
+      <div class="card">
+        <h4>Consejo rápido</h4>
+        <p id="consejoCard" class="muted">Registra todos tus gastos diarios y revisa tu dashboard a mitad de mes.</p>
+      </div>
+
+      <div class="card">
+        <h4>Acciones</h4>
+        <button id="btnExport" class="btn ghost">Exportar CSV</button>
+        <button id="btnClear" class="btn outline">Borrar todos los datos</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
